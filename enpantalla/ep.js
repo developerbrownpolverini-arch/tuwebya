@@ -39,7 +39,7 @@
     { id: 'full', nombre: 'Foto completa' },
     { id: 'precio', nombre: 'Precio gigante' },
     { id: 'lista', nombre: 'Lista de precios u horarios' },
-    { id: 'combo', nombre: 'Combo (foto, globo de color y precio)' },
+    { id: 'globos', nombre: 'Globos (foto, globo de color y precio)' },
     { id: 'video', nombre: 'Video' }
   ];
 
@@ -67,12 +67,12 @@
       { layout: 'full', etiqueta: '', titulo: 'Seguinos', texto: '@turestaurante\nReservas por WhatsApp', precio: '' }
     ] },
     { id: 'estacion', nombre: 'Estación de servicio / Shop', icono: '⛽', paleta: 'shop', fuente: 'moderna', orientacion: 'v', slides: [
-      { layout: 'combo', etiqueta: 'Combo', titulo: 'Miga', texto: '+ Gaseosa 500 ml', precio: '$10.600' },
-      { layout: 'combo', etiqueta: 'Combo', titulo: 'Árabe jamón y queso', texto: '+ Gaseosa 500 ml', precio: '$9.300' },
-      { layout: 'combo', etiqueta: 'Combo', titulo: 'Baguette milanesa completa', texto: '+ Gaseosa 500 ml', precio: '$13.800' },
-      { layout: 'combo', etiqueta: 'Desayuno', titulo: 'Café + medialunas', texto: 'Todas las mañanas', precio: '$4.500' },
-      { layout: 'combo', etiqueta: 'Nuevo', titulo: 'Pollo con puré', texto: 'Para llevar', precio: '$13.900' },
-      { layout: 'combo', etiqueta: 'Combo', titulo: 'Hamburguesa, papas y gaseosa', texto: 'Línea Coca-Cola', precio: '$16.100' }
+      { layout: 'globos', etiqueta: '', titulo: 'Miga', texto: '+ Gaseosa 500 ml', precio: '$10.600' },
+      { layout: 'globos', etiqueta: '', titulo: 'Árabe jamón y queso', texto: '+ Gaseosa 500 ml', precio: '$9.300' },
+      { layout: 'globos', etiqueta: '', titulo: 'Baguette milanesa completa', texto: '+ Gaseosa 500 ml', precio: '$13.800' },
+      { layout: 'globos', etiqueta: 'Desayuno', titulo: 'Café + medialunas', texto: 'Todas las mañanas', precio: '$4.500' },
+      { layout: 'globos', etiqueta: 'Nuevo', titulo: 'Pollo con puré', texto: 'Para llevar', precio: '$13.900' },
+      { layout: 'globos', etiqueta: '', titulo: 'Hamburguesa, papas y gaseosa', texto: 'Línea Coca-Cola', precio: '$16.100' }
     ] },
     { id: 'comercio', nombre: 'Comercio / Local', icono: '🛍️', paleta: 'frambuesa', fuente: 'clasica', slides: [
       { layout: 'precio', etiqueta: 'Solo esta semana', titulo: 'Liquidación de temporada', texto: 'Hasta agotar stock.', precio: '40% OFF' },
@@ -118,13 +118,14 @@
       '.ep-ov h1{font-size:' + (V ? 110 : 120) + 'px}.ep-ov p{font-size:44px;white-space:pre-line}.ep-ov .ep-pr{color:' + P.acento + '}' +
       '.ep-cen{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px;padding:90px;' +
       'background:' + P.primario + 'e6;color:#fff}' +
+      '.ep-cen .ep-tag{align-self:center}' +
       '.ep-cen h1{font-size:' + (V ? 90 : 100) + 'px}.ep-cen p{font-size:44px}.ep-cen .ep-pr{font-size:' + (V ? 190 : 300) + 'px;color:' + P.acento + '}' +
       '.ep-li{flex:1;padding:90px 110px 160px;display:flex;flex-direction:column;justify-content:center;gap:34px;background:' + P.fondo + '}' +
       '.ep-li h1{font-size:96px;color:' + P.realce + '}' +
       '.ep-row{display:flex;justify-content:space-between;gap:40px;font-size:54px;border-bottom:3px dotted ' + P.realce + '66;padding-bottom:14px}' +
       '.ep-row b{color:' + P.realce + ';white-space:nowrap}' +
       '.ep-cbi{position:absolute;left:0;top:0;right:0;bottom:0;background-size:cover;background-position:center}' +
-      '.ep-bl{position:absolute;left:5%;top:4%;width:' + (V ? '80%' : '46%') + ';padding:' + (V ? '70px 80px 80px 70px' : '50px 70px 60px 60px') + ';border-radius:58% 42% 52% 48% / 52% 46% 54% 48%;display:flex;flex-direction:column;gap:14px}' +
+      '.ep-bl{position:absolute;left:' + (V ? '9%' : '7%') + ';top:' + (V ? '6%' : '8%') + ';width:' + (V ? '74%' : '42%') + ';padding:' + (V ? '110px 120px 120px 110px' : '70px 90px 80px 90px') + ';border-radius:58% 42% 52% 48% / 52% 46% 54% 48%;display:flex;flex-direction:column;gap:14px}' +
       '.ep-bl h1{font-size:' + (V ? 92 : 72) + 'px}.ep-bl p{font-size:' + (V ? 48 : 38) + 'px;font-weight:800}.ep-bl small{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}' +
       '.ep-pc{position:absolute;left:50%;bottom:104px;width:' + (V ? 640 : 560) + 'px;height:' + (V ? 300 : 250) + 'px;margin-left:-' + (V ? 320 : 280) + 'px;background:#fff;border-radius:50% 50% 0 0 / 100% 100% 0 0;display:flex;align-items:center;justify-content:center;padding-top:' + (V ? 80 : 60) + 'px}' +
       '.ep-pc .ep-pr{font-size:' + (V ? 120 : 100) + 'px}' +
@@ -139,6 +140,9 @@
       '.ep-pm h1{font-size:' + (V ? 84 : 66) + 'px;font-weight:800;line-height:1.1;max-width:1500px}' +
       '.ep-pm .cs{display:flex;gap:30px;flex-direction:' + (V ? 'column' : 'row') + '}.ep-pm .cs div{background:#ffffff1f;border:2px solid #ffffff44;border-radius:28px;padding:26px 40px;font-size:' + (V ? 42 : 34) + 'px;line-height:1.3}.ep-pm .cs b{display:block;font-size:' + (V ? 54 : 44) + 'px}' +
       '.ep-pm .cta{background:#2563eb;border-radius:99px;padding:20px 44px;font-size:' + (V ? 38 : 40) + 'px;font-weight:800}' +
+      '.ep-qr{position:absolute;right:' + (V ? 60 : 70) + 'px;bottom:' + (V ? 150 : 130) + 'px;background:#fff;border-radius:26px;padding:18px 18px 12px;text-align:center;color:#1a1a1a;font-size:26px;font-weight:800;z-index:1}' +
+      '.ep-qr img{display:block;width:' + (V ? 240 : 190) + 'px;height:' + (V ? 240 : 190) + 'px;image-rendering:pixelated}' +
+      '.ep-sl[data-q] .ep-tx p{padding-right:' + (V ? 0 : 230) + 'px}' +
       '.ep-bar{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 60px;' +
       'background:' + P.primario + ';color:#fff;font-size:34px;z-index:2}' +
       '.ep-bar img{height:56px;margin-right:20px;border-radius:8px}.ep-bar span{display:flex;align-items:center;white-space:nowrap}' +
@@ -167,7 +171,7 @@
           '<div><b>Cartelería digital</b>Pantallas como esta, con tus ofertas y precios</div></div>' +
           '<div class="cta">tuwebya.ar · WhatsApp 223 348-5788</div></div>';
       }
-      if (s.layout === 'combo') {
+      if (s.layout === 'globos' || s.layout === 'combo') { // 'combo': nombre viejo, por si hay pantallas guardadas
         var par = n % 2 === 0, bc = par ? P.primario : P.acento, tc = par ? '#fff' : '#1a1a1a';
         return '<div class="ep-cbi' + ph + '" style="' + img + '"></div><div class="ep-bl" style="background:' + bc + ';color:' + tc + '">' +
           (s.etiqueta ? '<small>' + esc(s.etiqueta) + '</small>' : '') + h + t + '</div>' +
@@ -198,7 +202,7 @@
     var lista = cfg.slides.slice();
     if (!(cfg.ocultarSlideFinal || X.ocultarSlideFinal)) lista.push({ layout: 'promo', segundos: 8 });
     var bar = '<div class="ep-bar"><span>' + logo + esc(cfg.nombre) + '</span><span class="ep-br"><span>' + esc(cfg.pie) + '</span>' + tw + '</span></div>';
-    stage.innerHTML = lista.map(function (s, n) { return '<div class="ep-sl">' + slide(s, n) + '</div>'; }).join('') + bar;
+    stage.innerHTML = lista.map(function (s, n) { return '<div class="ep-sl"' + (url(s.qr) ? ' data-q="1"' : '') + '>' + slide(s, n) + (url(s.qr) ? '<div class="ep-qr"><img src="' + url(s.qr) + '" alt="">Escaneá</div>' : '') + '</div>'; }).join('') + bar;
     var wrap = document.createElement('div');
     wrap.id = uid;
     wrap.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden';
@@ -298,6 +302,7 @@
       if (s.img && s.img.indexOf('data:') === 0) {
         var f = bytesDeDataURL(s.img); s.img = 'media/foto-' + (i + 1) + '.' + ext(f.mime); files.push({ name: s.img, data: f.data });
       }
+      if (s.qr && s.qr.indexOf('data:') === 0) { var q = bytesDeDataURL(s.qr); s.qr = 'media/qr-' + (i + 1) + '.png'; files.push({ name: s.qr, data: q.data }); }
       if (s.video && s.video.indexOf('blob:') === 0) {
         var m = /\.(mp4|webm|mov|m4v)$/i.exec(s.videoNombre || '');
         var v = new Uint8Array(await (await fetch(s.video)).arrayBuffer());
