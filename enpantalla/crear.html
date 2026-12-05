@@ -57,7 +57,7 @@ textarea{min-height:70px}
   function estadoDe(rubro) {
     var r = EP.porId(EP.RUBROS, rubro);
     return {
-      rubro: r.id, nombre: '', pie: '', whatsapp: '', logo: '', orientacion: 'h', paleta: r.paleta, fuente: r.fuente,
+      rubro: r.id, nombre: '', pie: '', whatsapp: '', logo: '', orientacion: r.orientacion || 'h', paleta: r.paleta, fuente: r.fuente,
       slides: r.slides.map(function (s) { return Object.assign({ img: '', video: '', segundos: 8 }, s); })
     };
   }
@@ -81,7 +81,7 @@ textarea{min-height:70px}
     player = EP.player(paraPlayer(), $('pv'), { fija: true, indice: Math.max(idx, 0) });
     $('dots').innerHTML = cfg.slides.map(function (s, i) {
       return '<button class="mini" data-i="' + i + '">' + (i + 1) + '</button>';
-    }).join('');
+    }).join('') + '<button class="mini" data-i="' + cfg.slides.length + '" title="Último slide de tuwebya">tuwebya</button>';
     guardar();
   }
   $('dots').onclick = function (e) { var i = e.target.dataset.i; if (i != null) { idx = +i; player.ir(idx); } };

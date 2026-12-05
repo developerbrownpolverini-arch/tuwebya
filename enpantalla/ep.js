@@ -18,6 +18,7 @@
     { id: 'tomate', nombre: 'Tomate', fondo: '#fff6ee', texto: '#2b1d16', primario: '#c2371b', acento: '#ffc83d', realce: '#c2371b' },
     { id: 'frambuesa', nombre: 'Frambuesa', fondo: '#fff1f5', texto: '#3a0d1f', primario: '#b0124f', acento: '#ffd447', realce: '#b0124f' },
     { id: 'noche', nombre: 'Noche', fondo: '#0f172a', texto: '#f1f5f9', primario: '#3730a3', acento: '#5eead4', realce: '#5eead4' },
+    { id: 'shop', nombre: 'Shop', fondo: '#f5f4fb', texto: '#1d1530', primario: '#a3198f', acento: '#f5b800', realce: '#a3198f' },
     { id: 'grafito', nombre: 'Grafito', fondo: '#f2f2f0', texto: '#161616', primario: '#222222', acento: '#ff7a3d', realce: '#b8420f' }
   ];
 
@@ -34,6 +35,7 @@
     { id: 'full', nombre: 'Foto completa' },
     { id: 'precio', nombre: 'Precio gigante' },
     { id: 'lista', nombre: 'Lista de precios u horarios' },
+    { id: 'combo', nombre: 'Combo (foto, globo de color y precio)' },
     { id: 'video', nombre: 'Video' }
   ];
 
@@ -59,6 +61,14 @@
       { layout: 'oferta', etiqueta: 'Mediodía', titulo: 'Menú ejecutivo', texto: 'Entrada + plato + bebida.\nDe lunes a viernes.', precio: '$14.900' },
       { layout: 'lista', titulo: 'Postres', texto: 'Flan casero|$5.000\nBrownie con helado|$6.500\nCheesecake|$6.800', precio: '', etiqueta: '' },
       { layout: 'full', etiqueta: '', titulo: 'Seguinos', texto: '@turestaurante\nReservas por WhatsApp', precio: '' }
+    ] },
+    { id: 'estacion', nombre: 'Estación de servicio / Shop', icono: '⛽', paleta: 'shop', fuente: 'moderna', orientacion: 'v', slides: [
+      { layout: 'combo', etiqueta: 'Combo', titulo: 'Miga', texto: '+ Gaseosa 500 ml', precio: '$10.600' },
+      { layout: 'combo', etiqueta: 'Combo', titulo: 'Árabe jamón y queso', texto: '+ Gaseosa 500 ml', precio: '$9.300' },
+      { layout: 'combo', etiqueta: 'Combo', titulo: 'Baguette milanesa completa', texto: '+ Gaseosa 500 ml', precio: '$13.800' },
+      { layout: 'combo', etiqueta: 'Desayuno', titulo: 'Café + medialunas', texto: 'Todas las mañanas', precio: '$4.500' },
+      { layout: 'combo', etiqueta: 'Nuevo', titulo: 'Pollo con puré', texto: 'Para llevar', precio: '$13.900' },
+      { layout: 'combo', etiqueta: 'Combo', titulo: 'Hamburguesa, papas y gaseosa', texto: 'Línea Coca-Cola', precio: '$16.100' }
     ] },
     { id: 'comercio', nombre: 'Comercio / Local', icono: '🛍️', paleta: 'frambuesa', fuente: 'clasica', slides: [
       { layout: 'precio', etiqueta: 'Solo esta semana', titulo: 'Liquidación de temporada', texto: 'Hasta agotar stock.', precio: '40% OFF' },
@@ -109,9 +119,28 @@
       '.ep-li h1{font-size:96px;color:' + P.realce + '}' +
       '.ep-row{display:flex;justify-content:space-between;gap:40px;font-size:54px;border-bottom:3px dotted ' + P.realce + '66;padding-bottom:14px}' +
       '.ep-row b{color:' + P.realce + ';white-space:nowrap}' +
-      '.ep-bar{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;' +
+      '.ep-cbi{position:absolute;left:0;top:0;right:0;bottom:0;background-size:cover;background-position:center}' +
+      '.ep-bl{position:absolute;left:5%;top:4%;width:' + (V ? '80%' : '46%') + ';padding:' + (V ? '70px 80px 80px 70px' : '50px 70px 60px 60px') + ';border-radius:58% 42% 52% 48% / 52% 46% 54% 48%;display:flex;flex-direction:column;gap:14px}' +
+      '.ep-bl h1{font-size:' + (V ? 92 : 72) + 'px}.ep-bl p{font-size:' + (V ? 48 : 38) + 'px;font-weight:800}.ep-bl small{font-size:30px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}' +
+      '.ep-pc{position:absolute;left:50%;bottom:104px;width:' + (V ? 640 : 560) + 'px;height:' + (V ? 300 : 250) + 'px;margin-left:-' + (V ? 320 : 280) + 'px;background:#fff;border-radius:50% 50% 0 0 / 100% 100% 0 0;display:flex;align-items:center;justify-content:center;padding-top:' + (V ? 80 : 60) + 'px}' +
+      '.ep-pc .ep-pr{font-size:' + (V ? 120 : 100) + 'px}' +
+      '.ep-cbs{position:absolute;left:0;right:0;bottom:90px;height:14px;background:linear-gradient(90deg,' + P.primario + ' 25%,' + P.acento + ' 25% 50%,' + P.realce + ' 50% 75%,' + P.texto + ' 75%)}' +
+      '.ep-cbi{transform:scale(1.12)}.ep-bl{transform:translateX(-130%)}.ep-pc{transform:translateY(110%)}.ep-cbs{transform:scaleX(0);transform-origin:0 0}' +
+      '.ep-sl.on .ep-cbi{transform:none;transition:transform 7s ease-out}' +
+      '.ep-sl.on .ep-bl{transform:none;transition:transform .7s cubic-bezier(.2,.9,.3,1.15) .2s}' +
+      '.ep-sl.on .ep-pc{transform:none;transition:transform .7s cubic-bezier(.2,.9,.3,1.15) .5s}' +
+      '.ep-sl.on .ep-cbs{transform:none;transition:transform .9s ease-out .3s}' +
+      '.ep-pm{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:' + (V ? 50 : 34) + 'px;padding:60px 90px 150px;color:#fff;font-family:Poppins,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a8a)}' +
+      '.ep-pm .lg{font-size:' + (V ? 190 : 150) + 'px;font-weight:800;line-height:1}.ep-pm .lg i{font-style:normal;font-weight:500;color:#cbd5e1}.ep-pm .lg b{color:#60a5fa}.ep-pm .lg em{font-weight:800}' +
+      '.ep-pm h1{font-size:' + (V ? 84 : 66) + 'px;font-weight:800;line-height:1.1;max-width:1500px}' +
+      '.ep-pm .cs{display:flex;gap:30px;flex-direction:' + (V ? 'column' : 'row') + '}.ep-pm .cs div{background:#ffffff1f;border:2px solid #ffffff44;border-radius:28px;padding:26px 40px;font-size:' + (V ? 42 : 34) + 'px;line-height:1.3}.ep-pm .cs b{display:block;font-size:' + (V ? 54 : 44) + 'px}' +
+      '.ep-pm .cta{background:#2563eb;border-radius:99px;padding:20px 44px;font-size:' + (V ? 38 : 40) + 'px;font-weight:800}' +
+      '.ep-bar{position:absolute;left:0;right:0;bottom:0;height:90px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 60px;' +
       'background:' + P.primario + ';color:#fff;font-size:34px;z-index:2}' +
-      '.ep-bar img{height:56px;margin-right:20px;border-radius:8px}.ep-bar span{display:flex;align-items:center}';
+      '.ep-bar img{height:56px;margin-right:20px;border-radius:8px}.ep-bar span{display:flex;align-items:center;white-space:nowrap}' +
+      '.ep-br{gap:22px;min-width:0}.ep-br>span:first-child{overflow:hidden;text-overflow:ellipsis;display:block;min-width:0}.ep-bt{font-size:24px;opacity:.9}' +
+      '.ep-tw{background:#fff;border-radius:99px;padding:0 26px;height:60px;font-size:40px;line-height:1;color:#1f2937}' +
+      '.ep-tw i{font-style:normal;font-weight:500;color:#4b5563}.ep-tw b{color:#2563eb;font-weight:800}.ep-tw em{font-weight:900}';
 
     var uid = 'ep' + Math.random().toString(36).slice(2, 8);
     // Cada instancia scopea su CSS: en la landing conviven varias con paletas distintas.
@@ -122,11 +151,24 @@
     st.textContent = css;
     document.head.appendChild(st);
 
-    function slide(s) {
+    function slide(s, n) {
       var ft = 'ep-ft', img = bg(s.img), tag = s.etiqueta ? '<div class="ep-tag">' + esc(s.etiqueta) + '</div>' : '';
       var pr = s.precio ? '<div class="ep-pr ep-ft">' + esc(s.precio) + '</div>' : '';
       var h = '<h1 class="' + ft + '">' + esc(s.titulo) + '</h1>', t = s.texto ? '<p>' + esc(s.texto) + '</p>' : '';
       var ph = img ? '' : ' ep-ph';
+      if (s.layout === 'promo') {
+        return '<div class="ep-pm"><div class="lg"><i>tu</i><b>web</b><em>ya</em></div>' +
+          '<h1>Tu negocio también merece una web que venda</h1>' +
+          '<div class="cs"><div><b>Webs y landing pages</b>Listas en 24 hs, pensadas para conseguir clientes</div>' +
+          '<div><b>Cartelería digital</b>Pantallas como esta, con tus ofertas y precios</div></div>' +
+          '<div class="cta">tuwebya.ar · WhatsApp 223 348-5788</div></div>';
+      }
+      if (s.layout === 'combo') {
+        var par = n % 2 === 0, bc = par ? P.primario : P.acento, tc = par ? '#fff' : '#1a1a1a';
+        return '<div class="ep-cbi' + ph + '" style="' + img + '"></div><div class="ep-bl" style="background:' + bc + ';color:' + tc + '">' +
+          (s.etiqueta ? '<small>' + esc(s.etiqueta) + '</small>' : '') + h + t + '</div>' +
+          (s.precio ? '<div class="ep-pc"><div class="ep-pr ep-ft">' + esc(s.precio) + '</div></div>' : '') + '<div class="ep-cbs"></div>';
+      }
       if (s.layout === 'full') return '<div class="ep-im' + ph + '" style="' + img + '"></div><div class="ep-ov">' + tag + h + t + pr + '</div>';
       if (s.layout === 'precio') return '<div class="ep-im' + ph + '" style="' + img + '"></div><div class="ep-cen">' + tag + h + pr + t + '</div>';
       if (s.layout === 'video') {
@@ -146,8 +188,13 @@
     var stage = document.createElement('div');
     stage.className = 'ep-st';
     var logo = url(cfg.logo) ? '<img src="' + url(cfg.logo) + '" alt="">' : '';
-    var bar = '<div class="ep-bar"><span>' + logo + esc(cfg.nombre) + '</span><span>' + esc(cfg.pie) + '</span></div>';
-    stage.innerHTML = cfg.slides.map(function (s) { return '<div class="ep-sl">' + slide(s) + '</div>'; }).join('') + bar;
+    // Publicidad de tuwebya: logo en el pie y último slide. config.js (en el zip) la apaga en las versiones pagas.
+    var X = window.EP_CONFIG || {};
+    var tw = cfg.ocultarLogo || X.ocultarLogo ? '' : '<span class="ep-bt">' + (V ? '' : 'Webs y cartelería digital') + '</span><span class="ep-tw"><i>tu</i><b>web</b><em>ya</em></span>';
+    var lista = cfg.slides.slice();
+    if (!(cfg.ocultarSlideFinal || X.ocultarSlideFinal)) lista.push({ layout: 'promo', segundos: 8 });
+    var bar = '<div class="ep-bar"><span>' + logo + esc(cfg.nombre) + '</span><span class="ep-br"><span>' + esc(cfg.pie) + '</span>' + tw + '</span></div>';
+    stage.innerHTML = lista.map(function (s, n) { return '<div class="ep-sl">' + slide(s, n) + '</div>'; }).join('') + bar;
     var wrap = document.createElement('div');
     wrap.id = uid;
     wrap.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden';
@@ -175,7 +222,7 @@
       }
       if (!opts.fija && els.length > 1) {
         clearTimeout(timer);
-        timer = setTimeout(function () { go(cur + 1); }, (cfg.slides[cur].segundos || 8) * 1000);
+        timer = setTimeout(function () { go(cur + 1); }, (lista[cur].segundos || 8) * 1000);
       }
     }
     go(opts.indice || 0);
@@ -188,7 +235,7 @@
     return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + cfg.nombre.replace(/[<>&"]/g, '') + ' · Pantalla</title><style>' + (fontCss || '') +
       'html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}#s{position:fixed;left:0;top:0;right:0;bottom:0}</style></head>' +
-      '<body><div id="s"></div><script>(' + epPlayer.toString() + ')(' + json + ',document.getElementById("s"));<\/script></body></html>';
+      '<body><div id="s"></div><script src="config.js"><\/script><script>(' + epPlayer.toString() + ')(' + json + ',document.getElementById("s"));<\/script></body></html>';
   }
 
   var CRC = (function () {
@@ -257,6 +304,7 @@
     css += faceCss('Poppins', 500, await leer('fonts/poppins-500.woff2')) + faceCss('Poppins', 800, await leer('fonts/poppins-800.woff2'));
     if (fuente.titulo !== 'Poppins') css += faceCss(fuente.titulo, fuente.peso, await leer('fonts/' + fuente.archivo));
     files.unshift({ name: 'index.html', data: enc.encode(exportarHTML(c, css)) });
+    files.push({ name: 'config.js', data: enc.encode('// Versiones pagas: poné true para quitar la publicidad de tuwebya.\nwindow.EP_CONFIG = {\n  ocultarLogo: false,        // logo de tuwebya en el pie\n  ocultarSlideFinal: false   // último slide con la publicidad\n};\n') });
     files.push({ name: 'LEEME.txt', data: enc.encode('Pantalla de ' + c.nombre + '\n\nAbrí index.html en el navegador y poné pantalla completa (F11).\nFunciona sin internet. Para publicarla, subí esta carpeta tal cual a un hosting o repositorio.\n') });
     return zip(files);
   }

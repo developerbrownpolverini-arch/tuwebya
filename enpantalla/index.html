@@ -64,7 +64,7 @@ footer{padding:30px 0;color:var(--mut);text-align:center;font-size:14px}
 <script>
 // Demo viva: los mismos reproductores del editor, con datos de ejemplo.
 function cfgDe(r) {
-  return { nombre: 'Tu negocio', pie: 'tu contacto acá', logo: '', orientacion: 'h', p: EP.porId(EP.PALETAS, r.paleta), f: EP.porId(EP.FUENTES, r.fuente),
+  return { nombre: 'Tu negocio', pie: 'tu contacto acá', logo: '', orientacion: r.orientacion || 'h', ocultarSlideFinal: true, p: EP.porId(EP.PALETAS, r.paleta), f: EP.porId(EP.FUENTES, r.fuente),
     slides: r.slides.map(function (s) { return Object.assign({ img: '', video: '', segundos: 4 }, s); }) };
 }
 EP.player(cfgDe(EP.RUBROS[2]), document.getElementById('hero'));
