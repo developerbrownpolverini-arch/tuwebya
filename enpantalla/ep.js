@@ -1,4 +1,8 @@
 /*
+ * enpantalla © 2026 tuwebya (https://tuwebya.ar). Todos los derechos reservados.
+ * Uso gratuito condicionado a mantener sin cambios la publicidad de tuwebya (logo en el pie
+ * y último slide). Quitarla sin licencia paga infringe la Ley 11.723. Ver LICENSE.txt.
+ *
  * enpantalla: datos (paletas, fuentes, rubros) + epPlayer, el reproductor.
  * epPlayer es ES5 y no usa nada de afuera: se serializa con toString() dentro del
  * HTML que se exporta, así lo que se ve en el editor es lo mismo que corre en la tele.
@@ -232,7 +236,7 @@
   // HTML autocontenido: las tipografías van inline (base64) y las fotos/videos por ruta relativa.
   function exportarHTML(cfg, fontCss) {
     var json = JSON.stringify(cfg).replace(/</g, '\\u003c');
-    return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    return '<!doctype html>\n<!-- enpantalla © tuwebya (tuwebya.ar). Uso gratuito sujeto a LICENCIA.txt: quitar o alterar la publicidad de tuwebya sin licencia paga infringe derechos de autor (Ley 11.723). -->\n<html lang="es"><head><meta name="generator" content="enpantalla by tuwebya.ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + cfg.nombre.replace(/[<>&"]/g, '') + ' · Pantalla</title><style>' + (fontCss || '') +
       'html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}#s{position:fixed;left:0;top:0;right:0;bottom:0}</style></head>' +
       '<body><div id="s"></div><script src="config.js"><\/script><script>(' + epPlayer.toString() + ')(' + json + ',document.getElementById("s"));<\/script></body></html>';
@@ -304,7 +308,8 @@
     css += faceCss('Poppins', 500, await leer('fonts/poppins-500.woff2')) + faceCss('Poppins', 800, await leer('fonts/poppins-800.woff2'));
     if (fuente.titulo !== 'Poppins') css += faceCss(fuente.titulo, fuente.peso, await leer('fonts/' + fuente.archivo));
     files.unshift({ name: 'index.html', data: enc.encode(exportarHTML(c, css)) });
-    files.push({ name: 'config.js', data: enc.encode('// Versiones pagas: poné true para quitar la publicidad de tuwebya.\nwindow.EP_CONFIG = {\n  ocultarLogo: false,        // logo de tuwebya en el pie\n  ocultarSlideFinal: false   // último slide con la publicidad\n};\n') });
+    files.push({ name: 'config.js', data: enc.encode('// Solo con licencia paga vigente (ver LICENCIA.txt): true quita la publicidad de tuwebya. Sin licencia, tocar esto infringe derechos de autor.\nwindow.EP_CONFIG = {\n  ocultarLogo: false,        // logo de tuwebya en el pie\n  ocultarSlideFinal: false   // último slide con la publicidad\n};\n') });
+    files.push({ name: 'LICENCIA.txt', data: await leer('LICENSE.txt') });
     files.push({ name: 'LEEME.txt', data: enc.encode('Pantalla de ' + c.nombre + '\n\nAbrí index.html en el navegador y poné pantalla completa (F11).\nFunciona sin internet. Para publicarla, subí esta carpeta tal cual a un hosting o repositorio.\n') });
     return zip(files);
   }

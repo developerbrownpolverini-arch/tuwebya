@@ -1,0 +1,49 @@
+LICENCIA DE USO DE ENPANTALLA
+Copyright (c) 2026 tuwebya (https://tuwebya.ar). Todos los derechos reservados.
+
+Este software (el generador, el reproductor y los archivos que produce) es obra
+protegida por la Ley 11.723 de Propiedad Intelectual de la República Argentina
+(el software está incluido en su alcance) y por los tratados internacionales
+de derecho de autor. No es software libre ni de código abierto.
+
+1. USO GRATUITO
+   Se concede una licencia gratuita, no exclusiva, intransferible y revocable
+   para usar, copiar y mostrar las pantallas generadas con enpantalla, incluso
+   en un negocio con fines comerciales, siempre que se cumplan TODAS las
+   condiciones de esta licencia.
+
+2. PUBLICIDAD DE TUWEBYA (CONDICIÓN DE LA LICENCIA GRATUITA)
+   Toda pantalla generada debe mostrar, sin cambios: (a) el logo de tuwebya en
+   el pie y (b) el último slide publicitario de tuwebya. Queda prohibido
+   quitarlos, ocultarlos, taparlos, achicarlos, volverlos ilegibles, modificar
+   su contenido o enlaces, o alterar el código para que no se muestren
+   (incluido editar el reproductor o el archivo config.js), salvo lo previsto
+   en el punto 3.
+
+3. LICENCIA PAGA
+   Solo quien tenga una licencia paga vigente, otorgada por escrito por
+   tuwebya, puede usar las opciones de config.js (ocultarLogo,
+   ocultarSlideFinal) para quitar la publicidad. La existencia de esas opciones
+   en el archivo no implica autorización.
+
+4. OTRAS RESTRICCIONES
+   No se permite vender, sublicenciar ni redistribuir el generador o el
+   reproductor (ep.js, crear.html, index.html), ni ofrecerlos como servicio,
+   ni quitar o alterar los avisos de autoría y esta licencia.
+
+5. INCUMPLIMIENTO
+   Cualquier incumplimiento termina automáticamente la licencia. El uso
+   posterior constituye una infracción a los derechos de autor de tuwebya, que
+   podrá reclamar el cese inmediato, el retiro del material, una indemnización
+   por los daños (que no será inferior al valor de la licencia paga vigente por
+   todo el período de uso indebido) y las acciones civiles y penales previstas
+   en la Ley 11.723 y normas concordantes, con costas.
+
+6. SIN GARANTÍA
+   El software se entrega "tal cual", sin garantías de ningún tipo. tuwebya no
+   responde por daños derivados de su uso.
+
+7. LEY APLICABLE
+   Esta licencia se rige por las leyes de la República Argentina.
+
+Licencias pagas y consultas: https://wa.me/5492233485788 · https://tuwebya.ar
