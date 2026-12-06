@@ -242,8 +242,9 @@
     var json = JSON.stringify(cfg).replace(/</g, '\\u003c');
     return '<!doctype html>\n<!-- enpantalla © tuwebya (tuwebya.ar). Uso gratuito sujeto a LICENCIA.txt: quitar o alterar la publicidad de tuwebya sin licencia paga infringe derechos de autor (Ley 11.723). -->\n<html lang="es"><head><meta name="generator" content="enpantalla by tuwebya.ar"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + cfg.nombre.replace(/[<>&"]/g, '') + ' · Pantalla</title><style>' + (fontCss || '') +
-      'html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}#s{position:fixed;left:0;top:0;right:0;bottom:0}</style></head>' +
-      '<body><div id="s"></div><script src="config.js"><\/script><script>(' + epPlayer.toString() + ')(' + json + ',document.getElementById("s"));<\/script></body></html>';
+      'html,body{margin:0;height:100%;background:#000;overflow:hidden}#s{position:fixed;left:0;top:0;right:0;bottom:0}</style></head>' +
+      '<body><div id="s"></div><script src="config.js"><\/script><script>(' + epPlayer.toString() + ')(' + json + ',document.getElementById("s"));<\/script>' +
+      '<script>(function(){var b=document.body,t;function m(){b.style.cursor="";clearTimeout(t);t=setTimeout(function(){b.style.cursor="none"},10000)}document.addEventListener("mousemove",m);m()})()<\/script></body></html>';
   }
 
   var CRC = (function () {
