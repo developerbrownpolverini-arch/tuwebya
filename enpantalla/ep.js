@@ -135,11 +135,6 @@
       '.ep-sl.on .ep-bl{transform:none;transition:transform .7s cubic-bezier(.2,.9,.3,1.15) .2s}' +
       '.ep-sl.on .ep-pc{transform:none;transition:transform .7s cubic-bezier(.2,.9,.3,1.15) .5s}' +
       '.ep-sl.on .ep-cbs{transform:none;transition:transform .9s ease-out .3s}' +
-      '.ep-pm{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:' + (V ? 50 : 34) + 'px;padding:60px 90px 150px;color:#fff;font-family:Poppins,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a8a)}' +
-      '.ep-pm .lg{font-size:' + (V ? 190 : 150) + 'px;font-weight:800;line-height:1}.ep-pm .lg i{font-style:normal;font-weight:500;color:#cbd5e1}.ep-pm .lg b{color:#60a5fa}.ep-pm .lg em{font-weight:800}' +
-      '.ep-pm h1{font-size:' + (V ? 84 : 66) + 'px;font-weight:800;line-height:1.1;max-width:1500px}' +
-      '.ep-pm .cs{display:flex;gap:30px;flex-direction:' + (V ? 'column' : 'row') + '}.ep-pm .cs div{background:#ffffff1f;border:2px solid #ffffff44;border-radius:28px;padding:26px 40px;font-size:' + (V ? 42 : 34) + 'px;line-height:1.3}.ep-pm .cs b{display:block;font-size:' + (V ? 54 : 44) + 'px}' +
-      '.ep-pm .cta{background:#2563eb;border-radius:99px;padding:20px 44px;font-size:' + (V ? 38 : 40) + 'px;font-weight:800}' +
       '.ep-qr{position:absolute;right:' + (V ? 60 : 70) + 'px;bottom:' + (V ? 150 : 130) + 'px;background:#fff;border-radius:26px;padding:18px 18px 12px;text-align:center;color:#1a1a1a;font-size:26px;font-weight:800;z-index:1}' +
       '.ep-qr img{display:block;width:' + (V ? 240 : 190) + 'px;height:' + (V ? 240 : 190) + 'px;image-rendering:pixelated}' +
       '.ep-sl[data-q] .ep-tx p{padding-right:' + (V ? 0 : 230) + 'px}' +
@@ -159,18 +154,17 @@
     st.textContent = css;
     document.head.appendChild(st);
 
+    // Publicidad fija al final (el slide de cartelería de carteleria.ha.com.ar/tv000000). Las imágenes viven en enpantalla/media/ y viajan en el zip.
+    var ADS = [
+      { layout: 'oferta', etiqueta: 'Cartelería digital', titulo: 'Como esta pantalla, la tuya', texto: 'Armala en minutos y mostrala en la tele de tu local.\ntuwebya.ar/enpantalla', img: 'media/ad-2.png', qr: 'media/ad-qr-2.png', segundos: 9 }
+    ];
+
+
     function slide(s, n) {
       var ft = 'ep-ft', img = bg(s.img), tag = s.etiqueta ? '<div class="ep-tag">' + esc(s.etiqueta) + '</div>' : '';
       var pr = s.precio ? '<div class="ep-pr ep-ft">' + esc(s.precio) + '</div>' : '';
       var h = '<h1 class="' + ft + '">' + esc(s.titulo) + '</h1>', t = s.texto ? '<p>' + esc(s.texto) + '</p>' : '';
       var ph = img ? '' : ' ep-ph';
-      if (s.layout === 'promo') {
-        return '<div class="ep-pm"><div class="lg"><i>tu</i><b>web</b><em>ya</em></div>' +
-          '<h1>Tu negocio también merece una web que venda</h1>' +
-          '<div class="cs"><div><b>Webs y landing pages</b>Listas en 24 hs, pensadas para conseguir clientes</div>' +
-          '<div><b>Cartelería digital</b>Pantallas como esta, con tus ofertas y precios</div></div>' +
-          '<div class="cta">tuwebya.ar · WhatsApp 223 348-5788</div></div>';
-      }
       if (s.layout === 'globos' || s.layout === 'combo') { // 'combo': nombre viejo, por si hay pantallas guardadas
         var par = n % 2 === 0, bc = par ? P.primario : P.acento, tc = par ? '#fff' : '#1a1a1a';
         return '<div class="ep-cbi' + ph + '" style="' + img + '"></div><div class="ep-bl" style="background:' + bc + ';color:' + tc + '">' +
@@ -200,7 +194,7 @@
     var X = window.EP_CONFIG || {};
     var tw = cfg.ocultarLogo || X.ocultarLogo ? '' : '<span class="ep-bt">' + (V ? '' : 'Webs y cartelería digital') + '</span><span class="ep-tw"><i>tu</i><b>web</b><em>ya</em></span>';
     var lista = cfg.slides.slice();
-    if (!(cfg.ocultarSlideFinal || X.ocultarSlideFinal)) lista.push({ layout: 'promo', segundos: 8 });
+    if (!(cfg.ocultarSlideFinal || X.ocultarSlideFinal)) lista = lista.concat(ADS);
     var bar = '<div class="ep-bar"><span>' + logo + esc(cfg.nombre) + '</span><span class="ep-br"><span>' + esc(cfg.pie) + '</span>' + tw + '</span></div>';
     stage.innerHTML = lista.map(function (s, n) { return '<div class="ep-sl"' + (url(s.qr) ? ' data-q="1"' : '') + '>' + slide(s, n) + (url(s.qr) ? '<div class="ep-qr"><img src="' + url(s.qr) + '" alt="">Escaneá</div>' : '') + '</div>'; }).join('') + bar;
     var wrap = document.createElement('div');
@@ -276,6 +270,28 @@
     return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
   }
 
+  // Lee un zip (el nuestro o uno re-comprimido por el usuario) por el directorio central. -> { nombre: Uint8Array }
+  async function leerZip(buf) {
+    var u = new Uint8Array(buf), dv = new DataView(buf), dec = new TextDecoder(), out = {}, e = u.length - 22;
+    while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip');
+    var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true);
+    for (var i = 0; i < n; i++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('zip');
+      var met = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true),
+        xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true),
+        nombre = dec.decode(u.subarray(p + 46, p + 46 + nl)), ini = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true),
+        d = u.subarray(ini, ini + cs);
+      if (nombre.slice(-1) !== '/') {
+        if (met === 8) d = new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+        else if (met !== 0) throw new Error('zip');
+        out[nombre] = d;
+      }
+      p += 46 + nl + xl + cl;
+    }
+    return out;
+  }
+
   function bytesDeDataURL(d) {
     var m = /^data:([^;]+);base64,(.*)$/.exec(d), bin = atob(m[2]), u = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -313,12 +329,16 @@
     var fuente = porId(FUENTES, c.fuente), css = '';
     css += faceCss('Poppins', 500, await leer('fonts/poppins-500.woff2')) + faceCss('Poppins', 800, await leer('fonts/poppins-800.woff2'));
     if (fuente.titulo !== 'Poppins') css += faceCss(fuente.titulo, fuente.peso, await leer('fonts/' + fuente.archivo));
+    // Todos los textos y opciones, para poder volver a editarla subiendo el zip a crear.html (ver leerZip).
+    var guardado = Object.assign({ enpantalla: 1 }, c); delete guardado.p; delete guardado.f;
+    files.push({ name: 'pantalla.json', data: enc.encode(JSON.stringify(guardado, null, 1)) });
     files.unshift({ name: 'index.html', data: enc.encode(exportarHTML(c, css)) });
+    for (var ar of ['media/ad-2.png', 'media/ad-qr-2.png']) files.push({ name: ar, data: await leer(ar) });
     files.push({ name: 'config.js', data: enc.encode('// Solo con licencia paga vigente (ver LICENCIA.txt): true quita la publicidad de tuwebya. Sin licencia, tocar esto infringe derechos de autor.\nwindow.EP_CONFIG = {\n  ocultarLogo: false,        // logo de tuwebya en el pie\n  ocultarSlideFinal: false   // último slide con la publicidad\n};\n') });
     files.push({ name: 'LICENCIA.txt', data: await leer('LICENSE.txt') });
     files.push({ name: 'LEEME.txt', data: enc.encode('Pantalla de ' + c.nombre + '\n\nAbrí index.html en el navegador y poné pantalla completa (F11).\nFunciona sin internet. Para publicarla, subí esta carpeta tal cual a un hosting o repositorio.\n') });
     return zip(files);
   }
 
-  w.EP = { PALETAS: PALETAS, FUENTES: FUENTES, LAYOUTS: LAYOUTS, RUBROS: RUBROS, porId: porId, player: epPlayer, exportarHTML: exportarHTML, paquete: paquete };
+  w.EP = { PALETAS: PALETAS, FUENTES: FUENTES, LAYOUTS: LAYOUTS, RUBROS: RUBROS, porId: porId, player: epPlayer, exportarHTML: exportarHTML, paquete: paquete, leerZip: leerZip };
 })(typeof window !== 'undefined' ? window : globalThis);
