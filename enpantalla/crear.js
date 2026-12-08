@@ -27,7 +27,7 @@
     if (player) player.parar();
     $('pv').className = cfg.orientacion === 'v' ? 'v' : '';
     idx = Math.min(idx, cfg.slides.length - 1);
-    player = EP.player(paraPlayer(), $('pv'), { fija: true, indice: Math.max(idx, 0) });
+    player = EP.player(paraPlayer(), $('pv'), { demo: true, fija: true, indice: Math.max(idx, 0) });
     $('dots').innerHTML = cfg.slides.map(function (s, i) {
       return '<button class="mini" data-i="' + i + '">' + (i + 1) + '</button>';
     }).join('') + '<button class="mini" data-i="' + cfg.slides.length + '" title="Último slide de tuwebya">tuwebya</button>';
@@ -88,8 +88,9 @@
         '<p class="hint" id="estado"></p>' +
         '<div class="wa-box" style="margin-top:18px;padding:16px;border:1px solid var(--bd);border-radius:12px">' +
         '<h3 style="margin:0 0 6px">¿Querés que te la publiquemos?</h3>' +
-        '<p style="margin:0 0 12px">Nosotros te hosteamos la pantalla y te la actualizamos <b>hasta 5 veces por mes</b>. Queda como esta: <a href="https://carteleria.ha.com.ar/tv000000/index.html" target="_blank" rel="noopener">carteleria.ha.com.ar/tv000000</a>. Podés probarla en tu tele: abrí el navegador, entrá a ese link y poné pantalla completa.</p>' +
-        '<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/5492233485788?text=' + encodeURIComponent('Hola! Armé mi pantalla en tuwebya.ar/enpantalla y quiero que me la publiquen.') + '">💬 Enviar pantalla por WhatsApp</a></div>' +
+        '<p style="margin:0 0 12px">Nosotros te la publicamos, te dejamos la tele andando y te la actualizamos <b>hasta 5 veces por mes por pantalla</b>. Queda como esta: <a href="https://carteleria.ha.com.ar/tv000000/index.html" target="_blank" rel="noopener">carteleria.ha.com.ar/tv000000</a>. Podés probarla en tu tele: abrí el navegador, entrá a ese link y poné pantalla completa.</p>' +
+        '<label>¿Qué tele vas a usar?</label><select id="tele"><option value="">Elegí una opción</option><option>Smart TV / PC con navegador</option><option>Android TV</option><option>No tiene navegador o no sé</option></select>' +
+        '<a class="btn" id="enviar" style="display:inline-block;text-decoration:none;margin-top:12px" target="_blank" rel="noopener" href="#">💬 Enviar pantalla por WhatsApp</a></div>' +
         '<p class="hint" style="margin-top:12px">También podés usarla sin nosotros: descomprimí el zip y abrí <b>index.html</b> en el navegador (F11 para pantalla completa). Funciona sin internet.</p>' +
         (hayVideo ? '<p class="hint">Los videos tienen que estar en la misma carpeta que index.html (carpeta media).</p>' : '');
     }
@@ -104,6 +105,7 @@
     $('panel').innerHTML = VISTAS[paso]() + nav();
     Array.prototype.forEach.call($('steps').children, function (b, i) { b.className = i <= paso ? 'on' : ''; });
     if (cfg) dibujar();
+    if ($('tele')) wa();
   }
 
   document.addEventListener('click', function (e) {
@@ -125,6 +127,7 @@
   });
 
   document.addEventListener('input', function (e) {
+    if (e.target.id === 'tele') return;
     var t = e.target; if (!cfg) return;
     if (t.id === 'nombre' || t.id === 'pie') { cfg[t.id] = t.value; dibujar(); }
     else if (t.id === 'quien') { cfg.nombre = t.value; dibujar(); }
@@ -134,8 +137,13 @@
       if (t.dataset.k === 'layout') vista(); else dibujar();
     }
   });
+  function wa() { // arma el mensaje con la tele elegida, justo antes de abrir WhatsApp
+    var t = $('tele').value;
+    $('enviar').href = 'https://wa.me/5492233485788?text=' + encodeURIComponent('Hola! Armé mi pantalla en tuwebya.ar/enpantalla y quiero que me la publiquen.' + (t ? ' Mi tele: ' + t + '.' : ''));
+  }
   document.addEventListener('change', function (e) {
     var t = e.target;
+    if (t.id === 'tele') return wa();
     if (t.id === 'zip' && t.files[0]) return abrirZip(t.files[0]);
     if (!cfg) return;
     if (t.id === 'fuente') { cfg.fuente = t.value; dibujar(); }

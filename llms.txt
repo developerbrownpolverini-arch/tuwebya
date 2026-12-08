@@ -17,6 +17,8 @@ tuwebya.ar es una agencia especializada en webs express para rubros específicos
 - [Web para estudios contables](https://tuwebya.ar/estudios-contables/): Página profesional para contadores con servicios y consulta.
 - [Web para servicios de limpieza empresarial](https://tuwebya.ar/limpieza-empresas/): Landing para empresas de limpieza con contacto B2B.
 
+- [Cartelería digital para tu negocio (enpantalla)](https://tuwebya.ar/enpantalla/): Armá tu cartelería digital sin conocimientos técnicos y mostrala en tu tele. Desde $30.000 por mes por pantalla.
+
 ## Páginas por ciudad
 
 Cada rubro tiene variantes optimizadas para las principales ciudades de Argentina:

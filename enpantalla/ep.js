@@ -74,6 +74,13 @@
       { layout: 'globos', etiqueta: 'Nuevo', titulo: 'Pollo con puré', texto: 'Para llevar', precio: '$13.900' },
       { layout: 'globos', etiqueta: '', titulo: 'Hamburguesa, papas y gaseosa', texto: 'Línea Coca-Cola', precio: '$16.100' }
     ] },
+    { id: 'verduleria', nombre: 'Verdulería / Almacén', icono: '🥬', paleta: 'salvia', fuente: 'moderna', slides: [
+      { layout: 'oferta', etiqueta: '¿Qué cocinamos hoy?', titulo: 'Zapallitos al horno', texto: 'Zapallitos + huevos + queso + cebolla.\nCortalos al medio, rellenalos y al horno.', precio: '$5.800' },
+      { layout: 'precio', etiqueta: 'Hace calor', titulo: 'Hoy no prendas el horno', texto: 'Ensalada fresca de verano: tomate, pepino y albahaca.', precio: '$3.900' },
+      { layout: 'lista', titulo: 'Precios de hoy', texto: 'Tomate|$2.500 kg\nZapallito|$1.800 kg\nPapa|$1.500 kg\nBanana|$2.000 kg\nFrutilla|$4.000 kg', precio: '', etiqueta: '' },
+      { layout: 'oferta', etiqueta: 'Desafío del día', titulo: '¿Cuántos colores comiste hoy?', texto: 'Probá una verdura que nunca compraste.\nPreguntanos cómo prepararla.', precio: '' },
+      { layout: 'full', etiqueta: 'Tomates maduros', titulo: 'Día de salsa casera', texto: 'Llevate para salsa y freezá para toda la semana.', precio: '' }
+    ] },
     { id: 'comercio', nombre: 'Comercio / Local', icono: '🛍️', paleta: 'frambuesa', fuente: 'clasica', slides: [
       { layout: 'precio', etiqueta: 'Solo esta semana', titulo: 'Liquidación de temporada', texto: 'Hasta agotar stock.', precio: '40% OFF' },
       { layout: 'oferta', etiqueta: 'Nuevo', titulo: 'Ya llegó la nueva colección', texto: 'Pasá a verla en el local.\nTalles del S al XXL.', precio: '' },
@@ -87,6 +94,9 @@
     for (var i = 0; i < lista.length; i++) if (lista[i].id === id) return lista[i];
     return lista[0];
   }
+
+  // Marcador "tu foto" para vistas previas (nunca para la pantalla final).
+  var FOTO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360"><g fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"><path d="M180 90h60l20-30h80l20 30h60a20 20 0 0 1 20 20v140a20 20 0 0 1-20 20H180a20 20 0 0 1-20-20V110a20 20 0 0 1 20-20z"/><circle cx="300" cy="180" r="48"/></g><text x="300" y="335" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="84" fill="#fff">tu foto</text></svg>');
 
   function epPlayer(cfg, root, opts) {
     opts = opts || {};
@@ -106,7 +116,8 @@
       '.ep-sl{position:absolute;left:0;top:0;right:0;bottom:0;opacity:0;transition:opacity .8s;display:flex;flex-direction:' + (V ? 'column' : 'row') + '}' +
       '.ep-sl.on{opacity:1}' +
       '.ep-ft{font-family:"' + F.titulo + '",Poppins,sans-serif;font-weight:' + F.peso + ';' + (F.mayus ? 'text-transform:uppercase;' : '') + 'line-height:1.05}' +
-      '.ep-ph{background:linear-gradient(135deg,' + P.primario + ',' + P.acento + ')}' +
+      '.ep-ph{background:' + (opts.demo ? 'url("' + FOTO + '") center no-repeat,' : '') + 'linear-gradient(135deg,' + P.primario + ',' + P.acento + ')}' +
+      (opts.demo ? '.ep-ph.ep-im{background-size:' + (V ? '60%' : '34%') + ',cover}' : '') +
       '.ep-im{flex:1;background-size:cover;background-position:center}' +
       '.ep-tx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:' + (V ? '70px' : '90px') + '}' +
       '.ep-tx h1{font-size:' + (V ? 96 : 104) + 'px}' +
